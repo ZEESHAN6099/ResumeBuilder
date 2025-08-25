@@ -1,0 +1,138 @@
+<div class="resume-container">
+  <div class="resume" #resume>
+    <div class="resume-columns">
+      <div class="left-column">
+        <div class="photo-container">
+          <img
+            *ngIf="photoService.photoUrl"
+            [src]="photoService.photoUrl"
+            alt="Profile photo of {{ resumeData.name }}"
+            class="profile-photo"
+          />
+        </div>
+        <h1 class="resume-title">{{ resumeData.name }}</h1>
+
+        <section class="contact">
+          <div *ngIf="isNotEmpty(resumeData.email)" class="contact-item">
+            <h3>Email</h3>
+            <span class="contact-info">{{ resumeData.email }}</span>
+          </div>
+
+          <div *ngIf="isNotEmpty(resumeData.phone)" class="contact-item">
+            <h3>Phone</h3>
+            <span class="contact-info">{{ resumeData.phone }}</span>
+          </div>
+
+          <div
+            *ngIf="hasNonEmptyItems(resumeData.address)"
+            class="contact-item"
+          >
+            <h3>Address</h3>
+            <ng-container *ngFor="let line of resumeData.address">
+              <p *ngIf="isNotEmpty(line)" class="contact-info">{{ line }}</p>
+            </ng-container>
+          </div>
+
+          <div *ngIf="hasNonEmptyItems(resumeData.links)" class="contact-item">
+            <h3>Links</h3>
+            <ng-container *ngFor="let link of resumeData.links">
+              <p *ngIf="isNotEmpty(link)" class="contact-info">{{ link }}</p>
+            </ng-container>
+          </div>
+
+          <div
+            *ngIf="hasNonEmptyItems(resumeData.languages)"
+            class="contact-item"
+          >
+            <h3>Languages</h3>
+            <ul class="languages-list">
+              <ng-container *ngFor="let language of resumeData.languages">
+                <li *ngIf="isNotEmpty(language)" class="contact-info">
+                  {{ language }}
+                </li>
+              </ng-container>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div class="right-column">
+        <section *ngIf="isNotEmpty(resumeData.aboutMe)" class="about-section">
+          <h3>About Me</h3>
+          <p>{{ resumeData.aboutMe }}</p>
+        </section>
+
+        <section
+          *ngIf="hasNonEmptyItems(resumeData.education)"
+          class="education-section"
+        >
+          <h3>Education</h3>
+          <ul class="education-list">
+            <ng-container *ngFor="let edu of resumeData.education">
+              <li *ngIf="isNotEmpty(edu)" class="education-item">
+                {{ edu }}
+              </li>
+            </ng-container>
+          </ul>
+        </section>
+
+        <section
+          *ngIf="hasNonEmptyItems(resumeData.experience)"
+          class="experience-section"
+        >
+          <h3>Experience</h3>
+          <ul class="experience-list">
+            <ng-container *ngFor="let exp of resumeData.experience">
+              <li *ngIf="isNotEmpty(exp)" class="experience-item">
+                {{ exp }}
+              </li>
+            </ng-container>
+          </ul>
+        </section>
+
+        <section
+          *ngIf="hasNonEmptyItems(resumeData.skills)"
+          class="skills-section"
+        >
+          <h3>Skills</h3>
+          <ul class="skills-list">
+            <ng-container *ngFor="let skill of resumeData.skills">
+              <li *ngIf="isNotEmpty(skill)" class="skill-item">
+                {{ skill }}
+              </li>
+            </ng-container>
+          </ul>
+        </section>
+
+        <section
+          class="projects"
+          *ngIf="hasNonEmptyProjects(resumeData.projects)"
+        >
+          <h3>Projects</h3>
+          <ul class="projects-list">
+            <ng-container *ngFor="let project of resumeData.projects">
+              <li *ngIf="isNotEmpty(project.name)" class="project-item">
+                <h4>{{ project.name }}</h4>
+                <p>{{ project.description }}</p>
+              </li>
+            </ng-container>
+          </ul>
+        </section>
+
+        <section
+          *ngIf="hasNonEmptyItems(resumeData.courses)"
+          class="courses-section"
+        >
+          <h3>Courses</h3>
+          <ul class="courses-list">
+            <ng-container *ngFor="let course of resumeData.courses">
+              <li *ngIf="isNotEmpty(course)" class="course-item">
+                {{ course }}
+              </li>
+            </ng-container>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

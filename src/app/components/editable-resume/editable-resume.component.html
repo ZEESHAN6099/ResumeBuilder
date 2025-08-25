@@ -1,0 +1,166 @@
+<div class="container">
+  <h1 class="page-title">Edit Resume</h1>
+
+  <div class="editable-resume">
+    <div class="left-column">
+      <div class="section">
+        <h2 class="section-title">Personal Information</h2>
+
+        <div class="form-group">
+          <label for="photo">Profile Photo</label>
+          <input
+            type="file"
+            id="photo"
+            (change)="onFileSelected($event)"
+            accept="image/*"
+          />
+          <small class="photo-guideline">
+            Please upload a photo with equal width and height
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            id="name"
+            [(ngModel)]="resume.name"
+            type="text"
+            placeholder="John Doe"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            [(ngModel)]="resume.email"
+            id="email"
+            placeholder="john.doe@example.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            [(ngModel)]="resume.phone"
+            placeholder="+1 (123) 456-7890"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="links">Links</label>
+          <div *ngFor="let _ of [1, 2, 3, 4]; let i = index">
+            <input
+              [(ngModel)]="resume.links[i]"
+              type="text"
+              placeholder="https://example.com"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="languages">Languages</label>
+          <div *ngFor="let _ of [1, 2, 3, 4]; let i = index">
+            <input
+              [(ngModel)]="resume.languages[i]"
+              type="text"
+              placeholder="English, Spanish, etc."
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-column">
+      <div class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <div class="form-group">
+          <label for="aboutMe">About Me</label>
+          <textarea
+            id="aboutMe"
+            [(ngModel)]="resume.aboutMe"
+            rows="6"
+            placeholder="A brief description of yourself and your professional background..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Skills</h2>
+        <div class="form-group">
+          <label for="skills">Technical Skills</label>
+          <div *ngFor="let _ of [1, 2, 3, 4]; let i = index">
+            <input
+              [(ngModel)]="resume.skills[i]"
+              type="text"
+              placeholder="JavaScript, React, etc."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="form-group">
+          <label for="experience">Professional Experience</label>
+          <div *ngFor="let _ of [1, 2, 3, 4]; let i = index">
+            <input
+              [(ngModel)]="resume.experience[i]"
+              type="text"
+              placeholder="Job title, company, dates, responsibilities..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="form-group">
+          <label for="education">Educational Background</label>
+          <div *ngFor="let _ of [1, 2, 3, 4]; let i = index">
+            <input
+              [(ngModel)]="resume.education[i]"
+              type="text"
+              placeholder="Degree, institution, dates..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Projects</h2>
+        <div class="form-group">
+          <label for="projects">Personal Projects</label>
+          <div *ngFor="let _ of [1, 2, 3]; let i = index">
+            <input
+              [(ngModel)]="resume.projects[i]!.name"
+              type="text"
+              placeholder="Project Name"
+            />
+            <textarea
+              [(ngModel)]="resume.projects[i]!.description"
+              rows="4"
+              placeholder="Project description, technologies used, your role..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Courses & Certifications</h2>
+        <div class="form-group">
+          <label for="courses">Relevant Courses</label>
+          <div *ngFor="let _ of [1, 2, 3, 4]; let i = index">
+            <input
+              [(ngModel)]="resume.courses[i]"
+              type="text"
+              placeholder="Course name, institution, date..."
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
